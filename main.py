@@ -56,7 +56,7 @@ def main():
                 shot = cast(Shot, shot)
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
-                    asteroid.kill()
+                    asteroid.split()
                     shot.kill()
 if __name__ == "__main__":
     main()
