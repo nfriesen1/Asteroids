@@ -50,6 +50,13 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
-
+        for asteroid in asteroids:
+            asteroid = cast(Asteroid, asteroid)
+            for shot in shots:
+                shot = cast(Shot, shot)
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
 if __name__ == "__main__":
     main()
