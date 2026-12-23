@@ -2,7 +2,7 @@ import inspect
 import json
 import math
 from datetime import datetime
-from typing import NotRequired, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 
 class SpriteInfo(TypedDict):
@@ -52,14 +52,14 @@ def log_state() -> None:
     if frame_back is None:
         return
 
-    local_vars = frame_back.f_locals.copy()
+    local_vars: dict[str, Any] = frame_back.f_locals
 
     screen_size: list[int] = []
     game_state: dict[str, object] = {}
     sprite_info: SpriteInfo
 
     for key, value in local_vars.items():
-        if "pygame" in str(type(value)) and hasattr(value, "get_size"):
+        if "pygame" in str(getattr(value, "__class__", None)) and hasattr(value, "get_size"):
             screen_size = list(value.get_size())
 
         if hasattr(value, "__class__") and "Group" in value.__class__.__name__:
